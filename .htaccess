@@ -1,0 +1,15 @@
+# CocoCars - reglas para Apache (XAMPP / Laragon).
+# Con el servidor embebido de PHP la proteccion la hace router.php.
+
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Carpetas internas: no se sirven como contenido publico.
+RedirectMatch 404 ^/(config|database|docs|odd|includes)(/|$)
